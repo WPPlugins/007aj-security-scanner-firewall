@@ -1,0 +1,743 @@
+# Copyright (C) 2026 007AJ
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: 007AJ Security Scanner & Firewall 0.1.2\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/007aj-security-scanner-firewall\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-10-05 00:00:00+00:00\n"
+"PO-Revision-Date: 2026-10-05 00:00:00+00:00\n"
+"X-Domain: 007aj-security-scanner-firewall\n"
+
+#. Plugin Name of the plugin
+#: 007aj-security-scanner-firewall.php:3
+#: includes/Admin/Menu.php:49
+#: includes/Admin/Menu.php:144
+#: includes/Privacy.php:40
+#: includes/Privacy.php:51
+#: includes/Privacy.php:65
+msgid "007AJ Security Scanner & Firewall"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: 007aj-security-scanner-firewall.php:4
+msgid "https://007aj.com/007aj-security-scanner-firewall"
+msgstr ""
+
+#. Description of the plugin
+#: 007aj-security-scanner-firewall.php:5
+msgid "Login lockout, a lightweight request firewall, a WordPress core integrity scan, hardening switches and a security activity log. Runs on your own server."
+msgstr ""
+
+#. Author of the plugin
+#: 007aj-security-scanner-firewall.php:10
+msgid "007AJ"
+msgstr ""
+
+#. Author URI of the plugin
+#: 007aj-security-scanner-firewall.php:11
+msgid "https://007aj.com"
+msgstr ""
+
+#: 007aj-security-scanner-firewall.php:53
+msgid "007AJ Security Scanner & Firewall is paused because 007AJ Security Scanner & Firewall Suite is active and already includes these features. You can deactivate this plugin."
+msgstr ""
+
+#: includes/Admin/Actions.php:39
+#: includes/Admin/Notice.php:66
+#: includes/Features/IntegrityScan.php:74
+msgid "Sorry, you are not allowed to do that."
+msgstr ""
+
+#: includes/Admin/LogPage.php:43
+#: includes/Admin/Menu.php:60
+#: includes/Admin/Menu.php:200
+#: includes/Admin/SettingsPage.php:122
+#: includes/Features/ActivityLog.php:34
+msgid "Activity log"
+msgstr ""
+
+#: includes/Admin/LogPage.php:47
+msgid "The activity log is off, so no new entries are recorded."
+msgstr ""
+
+#: includes/Admin/LogPage.php:48
+msgid "Turn it on in Settings"
+msgstr ""
+
+#: includes/Admin/LogPage.php:54
+#: includes/Admin/LogPage.php:73
+#: includes/Privacy.php:93
+msgid "Event"
+msgstr ""
+
+#: includes/Admin/LogPage.php:56
+msgid "All events"
+msgstr ""
+
+#: includes/Admin/LogPage.php:61
+msgid "Filter"
+msgstr ""
+
+#. translators: %s: number of entries.
+#: includes/Admin/LogPage.php:65
+#, php-format
+msgid "%s entry"
+msgid_plural "%s entries"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Admin/LogPage.php:72
+msgid "Time"
+msgstr ""
+
+#: includes/Admin/LogPage.php:74
+msgid "User"
+msgstr ""
+
+#: includes/Admin/LogPage.php:75
+#: includes/Admin/Menu.php:218
+#: includes/Privacy.php:101
+msgid "IP address"
+msgstr ""
+
+#: includes/Admin/LogPage.php:76
+#: includes/Privacy.php:105
+msgid "Detail"
+msgstr ""
+
+#: includes/Admin/LogPage.php:80
+msgid "No entries."
+msgstr ""
+
+#: includes/Admin/LogPage.php:115
+msgid "Delete every entry in the activity log?"
+msgstr ""
+
+#: includes/Admin/LogPage.php:115
+msgid "Clear log"
+msgstr ""
+
+#: includes/Admin/Menu.php:50
+msgid "007AJ Security"
+msgstr ""
+
+#: includes/Admin/Menu.php:57
+msgid "Dashboard"
+msgstr ""
+
+#: includes/Admin/Menu.php:58
+msgid "Settings"
+msgstr ""
+
+#: includes/Admin/Menu.php:59
+#: includes/Admin/Menu.php:172
+#: includes/Admin/ScanPage.php:31
+#: includes/Features/IntegrityScan.php:43
+#: includes/Log.php:79
+msgid "Integrity scan"
+msgstr ""
+
+#: includes/Admin/Menu.php:88
+msgid "Sorry, you are not allowed to access this page."
+msgstr ""
+
+#: includes/Admin/Menu.php:99
+msgid "Lockout removed."
+msgstr ""
+
+#: includes/Admin/Menu.php:100
+msgid "That IP address was not locked out."
+msgstr ""
+
+#: includes/Admin/Menu.php:101
+msgid "Activity log cleared."
+msgstr ""
+
+#: includes/Admin/Menu.php:102
+msgid "Integrity scan finished."
+msgstr ""
+
+#: includes/Admin/Menu.php:103
+msgid "The integrity scan could not run. See the details below."
+msgstr ""
+
+#: includes/Admin/Menu.php:118
+msgid "On"
+msgstr ""
+
+#: includes/Admin/Menu.php:119
+msgid "Off"
+msgstr ""
+
+#: includes/Admin/Menu.php:150
+#: includes/Admin/SettingsPage.php:90
+#: includes/Features/LoginLockout.php:52
+msgid "Login lockout"
+msgstr ""
+
+#: includes/Admin/Menu.php:152
+msgid "lockouts today"
+msgstr ""
+
+#. translators: 1: failed logins today, 2: IP addresses locked right now.
+#: includes/Admin/Menu.php:156
+#, php-format
+msgid "%1$s failed logins today · %2$s locked now"
+msgstr ""
+
+#: includes/Admin/Menu.php:161
+msgid "Firewall"
+msgstr ""
+
+#: includes/Admin/Menu.php:163
+msgid "requests blocked today"
+msgstr ""
+
+#. translators: 1: rate-limited login requests today, 2: XML-RPC requests blocked today.
+#: includes/Admin/Menu.php:167
+#, php-format
+msgid "%1$s rate-limited login requests · %2$s XML-RPC requests blocked"
+msgstr ""
+
+#: includes/Admin/Menu.php:175
+#: includes/Admin/ScanPage.php:42
+msgid "No scan has been run yet."
+msgstr ""
+
+#: includes/Admin/Menu.php:182
+msgid "files need review"
+msgstr ""
+
+#. translators: %s: date and time.
+#: includes/Admin/Menu.php:188
+#, php-format
+msgid "Last scan: %s"
+msgstr ""
+
+#: includes/Admin/Menu.php:191
+msgid "Open scan"
+msgstr ""
+
+#: includes/Admin/Menu.php:195
+#: includes/Admin/SettingsPage.php:112
+#: includes/Features/Hardening.php:33
+msgid "Hardening"
+msgstr ""
+
+#: includes/Admin/Menu.php:197
+msgid "switches on"
+msgstr ""
+
+#. translators: %d: maximum number of entries kept.
+#: includes/Admin/Menu.php:205
+#, php-format
+msgid "entries (newest %d kept)"
+msgstr ""
+
+#: includes/Admin/Menu.php:207
+msgid "View log"
+msgstr ""
+
+#: includes/Admin/Menu.php:212
+msgid "Locked-out IP addresses"
+msgstr ""
+
+#: includes/Admin/Menu.php:214
+msgid "No IP address is locked out right now."
+msgstr ""
+
+#: includes/Admin/Menu.php:219
+msgid "Last username tried"
+msgstr ""
+
+#: includes/Admin/Menu.php:220
+msgid "Attempts"
+msgstr ""
+
+#: includes/Admin/Menu.php:221
+msgid "Locked until"
+msgstr ""
+
+#: includes/Admin/Menu.php:222
+msgid "Actions"
+msgstr ""
+
+#: includes/Admin/Menu.php:236
+msgid "Unlock"
+msgstr ""
+
+#: includes/Admin/Menu.php:245
+msgid "Modules"
+msgstr ""
+
+#: includes/Admin/Menu.php:249
+msgid "Module"
+msgstr ""
+
+#: includes/Admin/Menu.php:250
+msgid "What it does"
+msgstr ""
+
+#: includes/Admin/Menu.php:251
+msgid "Status"
+msgstr ""
+
+#: includes/Admin/Menu.php:264
+msgid "Change settings"
+msgstr ""
+
+#: includes/Admin/Notice.php:42
+msgid "Suite"
+msgstr ""
+
+#: includes/Admin/Notice.php:55
+msgid "Looking for more protection options? 007AJ Security Scanner & Firewall Suite is a separate paid plugin from 007AJ. This plugin stays fully usable on its own."
+msgstr ""
+
+#: includes/Admin/Notice.php:56
+msgid "Learn more"
+msgstr ""
+
+#: includes/Admin/Notice.php:57
+msgid "Dismiss"
+msgstr ""
+
+#: includes/Admin/ScanPage.php:33
+msgid "Compares the WordPress core files on this server with the official checksums published by WordPress.org, and looks for files in wp-admin, wp-includes and the site root that are not part of WordPress. The scan only reports; it never changes or deletes files. Plugins, themes and uploads are not checked."
+msgstr ""
+
+#: includes/Admin/ScanPage.php:34
+msgid "Running a scan sends your WordPress version and language to api.wordpress.org to download the checksum list. Nothing else is sent."
+msgstr ""
+
+#: includes/Admin/ScanPage.php:38
+msgid "Run scan now"
+msgstr ""
+
+#: includes/Admin/ScanPage.php:44
+msgid "Last result"
+msgstr ""
+
+#. translators: 1: date and time, 2: WordPress version, 3: locale, 4: seconds taken.
+#: includes/Admin/ScanPage.php:48
+#, php-format
+msgid "Run %1$s · WordPress %2$s (%3$s) · %4$s s"
+msgstr ""
+
+#. translators: 1: files checked, 2: modified, 3: missing, 4: unknown.
+#: includes/Admin/ScanPage.php:57
+#, php-format
+msgid "%1$d core files checked: %2$d modified, %3$d missing, %4$d unknown."
+msgstr ""
+
+#: includes/Admin/ScanPage.php:61
+msgid "Long lists are shortened to the first 200 entries."
+msgstr ""
+
+#: includes/Admin/ScanPage.php:65
+msgid "Modified core files"
+msgstr ""
+
+#: includes/Admin/ScanPage.php:65
+msgid "These files differ from the official copy. Unless you changed them on purpose, reinstall WordPress from Dashboard > Updates (\"Re-install version\") and review the site."
+msgstr ""
+
+#: includes/Admin/ScanPage.php:66
+msgid "Missing core files"
+msgstr ""
+
+#: includes/Admin/ScanPage.php:66
+msgid "These official files are not on the server. Reinstalling WordPress restores them."
+msgstr ""
+
+#: includes/Admin/ScanPage.php:67
+msgid "Unknown files"
+msgstr ""
+
+#: includes/Admin/ScanPage.php:67
+msgid "These files are not part of WordPress. Some are harmless (for example, left over from an older version or added by your host); unexpected PHP files deserve a closer look."
+msgstr ""
+
+#: includes/Admin/ScanPage.php:83
+msgid "All core files match the official checksums and no unknown files were found."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:79
+msgid "Security settings"
+msgstr ""
+
+#. translators: %s: the current visitor's IP address.
+#: includes/Admin/SettingsPage.php:84
+#, php-format
+msgid "Your IP address, as this server sees it: %s. Lockouts and limits use this address (REMOTE_ADDR). If your site is behind a proxy or CDN, every visitor may share the proxy's address; check this before turning on lockouts."
+msgstr ""
+
+#. translators: %s: the current visitor's IP address.
+#: includes/Admin/SettingsPage.php:84
+msgid "unknown"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:93
+msgid "Turn on login lockout"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:93
+msgid "Blocks logins from an IP address after too many failed attempts. Applies to the login form, XML-RPC and application passwords. A locked address cannot log in even with the right password until the lockout ends."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:94
+msgid "Failed attempts allowed"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:94
+msgid "attempts"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:95
+msgid "Counted within"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:95
+#: includes/Admin/SettingsPage.php:96
+#: includes/Admin/SettingsPage.php:108
+msgid "minutes"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:96
+msgid "Lockout length"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:97
+msgid "Email the site admin on lockout"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:97
+msgid "Sent to the address in Settings > General. At most one email every 15 minutes."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:101
+#: includes/Features/WafLite.php:40
+msgid "Firewall (lite)"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:104
+msgid "Block common attack patterns"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:104
+msgid "Checks the page address, query string and form field names for obvious SQL injection, script injection and path traversal probes, and answers 403. Administrators and editors are not checked, so normal editing is not affected. This is a small rule set, not a complete defence."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:105
+msgid "Turn off XML-RPC"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:105
+msgid "Refuses all requests to xmlrpc.php and turns off pingbacks. Leave this off if you use the WordPress mobile apps or a service that needs XML-RPC."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:106
+msgid "Limit login requests"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:106
+msgid "Limits form submissions to wp-login.php (log in, lost password, register) per IP address and answers 429 when the limit is passed."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:107
+msgid "Login requests allowed"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:107
+msgid "requests"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:108
+msgid "Per"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:115
+msgid "Turn off the file editor"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:115
+msgid "Already turned off in wp-config.php."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:115
+msgid "Removes Appearance > Theme File Editor and Plugins > Plugin File Editor (sets DISALLOW_FILE_EDIT unless wp-config.php already sets it)."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:116
+msgid "Limit username discovery"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:116
+msgid "For visitors who are not logged in: ?author=N requests go to the home page, the REST users endpoint answers 401, and the users sitemap is removed. Author archive pages themselves still work."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:117
+msgid "Hide the WordPress version tag"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:117
+msgid "Removes the generator meta tag from pages and feeds. Cosmetic: it does not make an outdated site safe."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:118
+msgid "Turn off application passwords"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:118
+msgid "Application passwords let apps log in through the REST interface and XML-RPC. Leave this off if you use apps or services that need them."
+msgstr ""
+
+#. translators: %d: maximum number of entries.
+#: includes/Admin/SettingsPage.php:126
+msgid "Turn on the activity log"
+msgstr ""
+
+#. translators: %d: maximum number of entries.
+#: includes/Admin/SettingsPage.php:126
+#, php-format
+msgid "Stores logins, failed logins, lockouts, firewall blocks, scans and setting changes with the IP address and username involved. Only the newest %d entries are kept."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:130
+msgid "Data"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:132
+msgid "Delete all plugin data when the plugin is deleted"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:132
+msgid "Off by default: settings and the log are kept if you delete and reinstall the plugin."
+msgstr ""
+
+#. translators: %d: maximum number of log rows.
+#: includes/Features/ActivityLog.php:42
+#, php-format
+msgid "Records logins, failed logins, lockouts, firewall blocks, scans and setting changes. Keeps the newest %d entries."
+msgstr ""
+
+#: includes/Features/ActivityLog.php:81
+msgid "Refused: IP address is locked out"
+msgstr ""
+
+#. translators: %s: list of changed settings.
+#: includes/Features/ActivityLog.php:104
+#, php-format
+msgid "Changed: %s"
+msgstr ""
+
+#: includes/Features/Hardening.php:40
+msgid "Optional switches: turn off the built-in file editor, limit username discovery, hide the WordPress version tag, turn off application passwords."
+msgstr ""
+
+#: includes/Features/Hardening.php:114
+msgid "?author= request redirected to the home page"
+msgstr ""
+
+#: includes/Features/Hardening.php:134
+msgid "REST user listing refused"
+msgstr ""
+
+#: includes/Features/Hardening.php:135
+msgid "Sorry, you are not allowed to list users."
+msgstr ""
+
+#: includes/Features/IntegrityScan.php:50
+msgid "Manual check of WordPress core files against the official WordPress.org checksums. Reports modified, missing and unexpected files."
+msgstr ""
+
+#. translators: 1: files checked, 2: modified, 3: missing, 4: unknown.
+#: includes/Features/IntegrityScan.php:125
+#, php-format
+msgid "%1$d files checked: %2$d modified, %3$d missing, %4$d unknown"
+msgstr ""
+
+#. translators: %s: error message.
+#: includes/Features/IntegrityScan.php:160
+#, php-format
+msgid "Could not reach WordPress.org: %s"
+msgstr ""
+
+#. translators: %d: HTTP status code.
+#: includes/Features/IntegrityScan.php:165
+#, php-format
+msgid "WordPress.org returned HTTP %d."
+msgstr ""
+
+#. translators: %s: WordPress version.
+#: includes/Features/IntegrityScan.php:182
+#, php-format
+msgid "WordPress.org has no checksums for version %s (development and modified builds are not listed)."
+msgstr ""
+
+#: includes/Features/LoginLockout.php:59
+msgid "Temporarily blocks an IP address after too many failed login attempts."
+msgstr ""
+
+#. translators: 1: number of failed attempts, 2: lockout length in minutes.
+#: includes/Features/LoginLockout.php:182
+#, php-format
+msgid "%1$d failed attempts; locked for %2$d minutes"
+msgstr ""
+
+#: includes/Features/LoginLockout.php:202
+msgid "Removed by an administrator"
+msgstr ""
+
+#. translators: %d: minutes until the lockout ends.
+#: includes/Features/LoginLockout.php:250
+#, php-format
+msgid "Too many failed login attempts. Please try again in %d minute."
+msgid_plural "Too many failed login attempts. Please try again in %d minutes."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: site name.
+#: includes/Features/LoginLockout.php:268
+#, php-format
+msgid "[%s] Login lockout"
+msgstr ""
+
+#. translators: %s: site URL.
+#: includes/Features/LoginLockout.php:271
+#, php-format
+msgid "A login lockout was triggered on %s."
+msgstr ""
+
+#. translators: %s: IP address.
+#: includes/Features/LoginLockout.php:274
+#, php-format
+msgid "IP address: %s"
+msgstr ""
+
+#. translators: %s: username.
+#: includes/Features/LoginLockout.php:276
+#, php-format
+msgid "Last username tried: %s"
+msgstr ""
+
+#. translators: %d: number of attempts.
+#: includes/Features/LoginLockout.php:278
+#, php-format
+msgid "Failed attempts: %d"
+msgstr ""
+
+#. translators: %d: minutes.
+#: includes/Features/LoginLockout.php:280
+#, php-format
+msgid "Locked for: %d minutes"
+msgstr ""
+
+#: includes/Features/LoginLockout.php:282
+msgid "Further lockouts in the next 15 minutes are not emailed. You can review them in the plugin's activity log, if it is turned on."
+msgstr ""
+
+#: includes/Features/WafLite.php:47
+msgid "Blocks requests that match common attack patterns, can turn off XML-RPC and limits login requests per IP address."
+msgstr ""
+
+#. translators: 1: rule id, 2: field name, 3: request path.
+#: includes/Features/WafLite.php:104
+#, php-format
+msgid "Rule %1$s in %2$s on %3$s"
+msgstr ""
+
+#: includes/Features/WafLite.php:147
+msgid "XML-RPC is turned off on this site"
+msgstr ""
+
+#. translators: 1: request limit, 2: minutes.
+#: includes/Features/WafLite.php:201
+#, php-format
+msgid "More than %1$d login requests in %2$d minutes"
+msgstr ""
+
+#: includes/Features/WafLite.php:227
+msgid "Too many login requests from your address. Please wait a few minutes and try again."
+msgstr ""
+
+#: includes/Features/WafLite.php:228
+msgid "This request was blocked by the site's security settings."
+msgstr ""
+
+#: includes/Features/WafLite.php:240
+msgid "Request blocked"
+msgstr ""
+
+#: includes/Log.php:71
+msgid "Login"
+msgstr ""
+
+#: includes/Log.php:72
+msgid "Failed login"
+msgstr ""
+
+#: includes/Log.php:73
+msgid "Lockout"
+msgstr ""
+
+#: includes/Log.php:74
+msgid "Lockout removed"
+msgstr ""
+
+#: includes/Log.php:75
+msgid "Firewall block"
+msgstr ""
+
+#: includes/Log.php:76
+msgid "XML-RPC blocked"
+msgstr ""
+
+#: includes/Log.php:77
+msgid "Login rate limit"
+msgstr ""
+
+#: includes/Log.php:78
+msgid "User enumeration blocked"
+msgstr ""
+
+#: includes/Log.php:80
+msgid "Settings changed"
+msgstr ""
+
+#: includes/Privacy.php:35
+msgid "This site uses 007AJ Security Scanner & Firewall to protect against unwanted logins and malicious requests. Depending on which of its features the site owner has turned on, it stores the following on this server:"
+msgstr ""
+
+#: includes/Privacy.php:36
+msgid "Activity log (if turned on): the time, the type of event (for example a login, a failed login, a lockout or a blocked request), your IP address, the username entered or used, your user ID if you are logged in, and a short detail such as the firewall rule that matched and the page address requested. Only the newest 500 entries are kept; older ones are deleted automatically."
+msgstr ""
+
+#: includes/Privacy.php:37
+msgid "Login lockout (if turned on): while an IP address is locked out, the IP address, the last username tried, the number of failed attempts and the lockout end time. The entry is removed when the lockout ends. Failed-attempt and login-request counters are stored temporarily under a one-way hash of the IP address and expire on their own."
+msgstr ""
+
+#: includes/Privacy.php:38
+msgid "Lockout alert emails (if turned on) are sent to the site administrator and contain the IP address and the last username tried."
+msgstr ""
+
+#: includes/Privacy.php:39
+msgid "This information is used only to protect the site. The plugin does not send it to 007AJ or any other third party. When an administrator runs an integrity scan, the site asks WordPress.org (api.wordpress.org) for the official file checksums of its WordPress version; only the version number and language are sent."
+msgstr ""
+
+#: includes/Privacy.php:85
+msgid "Security activity log"
+msgstr ""
+
+#: includes/Privacy.php:89
+msgid "Time (UTC)"
+msgstr ""
+
+#: includes/Privacy.php:97
+msgid "Username"
+msgstr ""
