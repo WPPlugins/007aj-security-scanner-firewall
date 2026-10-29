@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class Notice {
 
-	const URL    = 'https://007aj.com/007aj-security-scanner-firewall-suite';
+	const URL    = 'https://007aj.com/downloads/007aj-security-scanner-firewall-suite/';
 	const META   = 'ajsec_notice_dismissed';
 	const ACTION = 'ajsec_dismiss_notice';
 
@@ -39,7 +39,7 @@ final class Notice {
 	 * @return array
 	 */
 	public static function row_link( $links ) {
-		$links[] = '<a href="' . esc_url( self::URL ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Suite', '007aj-security-scanner-firewall' ) . '</a>';
+		$links[] = '<a href="' . esc_url( self::URL ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Upgrade to Pro', '007aj-security-scanner-firewall' ) . '</a>';
 		return $links;
 	}
 
@@ -52,8 +52,8 @@ final class Notice {
 		}
 		$dismiss = wp_nonce_url( add_query_arg( 'action', self::ACTION, admin_url( 'admin-post.php' ) ), self::ACTION );
 		echo '<div class="notice notice-info ajsec-suite-notice"><p>'
-			. esc_html__( 'Looking for more protection options? 007AJ Security Scanner & Firewall Suite is a separate paid plugin from 007AJ. This plugin stays fully usable on its own.', '007aj-security-scanner-firewall' )
-			. ' <a href="' . esc_url( self::URL ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Learn more', '007aj-security-scanner-firewall' ) . '</a>'
+			. esc_html__( 'Want more protection? Upgrade to Pro: 007AJ Security Scanner & Firewall Suite is a separate paid plugin from 007AJ. This free plugin stays fully usable on its own.', '007aj-security-scanner-firewall' )
+			. ' <a href="' . esc_url( self::URL ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Upgrade to Pro', '007aj-security-scanner-firewall' ) . '</a>'
 			. ' &middot; <a href="' . esc_url( $dismiss ) . '">' . esc_html__( 'Dismiss', '007aj-security-scanner-firewall' ) . '</a>'
 			. '</p></div>';
 	}
