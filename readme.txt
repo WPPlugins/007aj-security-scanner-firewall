@@ -4,7 +4,7 @@ Tags: security, firewall, login, malware, hardening
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.1.4
+Stable tag: 0.1.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -51,6 +51,10 @@ Login lockout, a lightweight firewall, a core file integrity scan, hardening swi
 **Dashboard**
 
 Today's lockouts, failed logins, blocked requests, the last scan result, hardening switches and log size, all on one screen.
+
+**Free extras**
+
+* [Get the free 007AJ Starter Pack](https://007aj.com/starter-pack/?utm_source=wporg&utm_medium=plugin&utm_campaign=007aj-security-scanner-firewall) - our free WordPress plugins in one place.
 
 **How IP addresses are read**
 
@@ -100,7 +104,7 @@ This plugin connects to one external service, and only when an administrator ask
 * What is sent: a request to `https://api.wordpress.org/core/checksums/1.0/` with your WordPress version number and site language (for example `version=7.1&locale=en_US`), with the user agent set to `WordPress/<version>`. Your site address, users and files are not sent. Your server's IP address is visible to WordPress.org, as with any web request.
 * Service provider: WordPress.org. Terms of use: https://wordpress.org/about/terms-of-service/ - Privacy policy: https://wordpress.org/about/privacy/
 
-No other outbound requests are made. Nothing is sent to 007AJ. The "Upgrade to Pro" link on the Plugins screen and the dismissible notice on the plugin's Dashboard contain a plain link to https://007aj.com/downloads/007aj-security-scanner-firewall-suite/; nothing is loaded from that address and nothing is sent unless you click the link yourself.
+No other outbound requests are made. Nothing is sent to 007AJ. The "Upgrade to Pro" link on the Plugins screen and the dismissible notice on the plugin's Dashboard contain a plain link to https://007aj.dev/downloads/007aj-security-scanner-firewall-suite/, and the Settings screen has a plain "Get the free 007AJ Starter Pack" link to https://007aj.com/starter-pack/; nothing is loaded from those addresses and nothing is sent unless you click a link yourself.
 
 == Privacy ==
 
@@ -115,6 +119,10 @@ What the plugin stores on your server, depending on the features you turn on:
 The plugin adds suggested text to Settings > Privacy and registers a personal data exporter and eraser with WordPress (Tools > Export Personal Data / Erase Personal Data). They find activity log entries by the person's user ID, username or email address.
 
 == Changelog ==
+
+= 0.1.5 =
+* Change: the "Upgrade to Pro" links now open the 007AJ Security Scanner & Firewall Suite product page on 007aj.dev.
+* New: a small plain "Get the free 007AJ Starter Pack" link at the bottom of the plugin's Settings screen (opens only when you click it). No notice, no pop-up.
 
 = 0.1.4 =
 * Plugin row link renamed to "Upgrade to Pro"; Dashboard notice now offers an "Upgrade to Pro" link to the 007AJ Security Scanner & Firewall Suite product page.

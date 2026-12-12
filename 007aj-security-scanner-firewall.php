@@ -1,9 +1,9 @@
 <?php
 /**
  * Plugin Name:       007AJ Security Scanner & Firewall
- * Plugin URI:        https://007aj.com/007aj-security-scanner-firewall
+ * Plugin URI:        https://007aj.dev/downloads/007aj-security-scanner-firewall-suite/
  * Description:       Login lockout, a lightweight request firewall, a WordPress core integrity scan, hardening switches and a security activity log. Runs on your own server.
- * Version:           0.1.4
+ * Version:           0.1.5
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            007AJ
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'AJSEC_VERSION' ) ) {
-	define( 'AJSEC_VERSION', '0.1.4' );
+	define( 'AJSEC_VERSION', '0.1.5' );
 }
 if ( ! defined( 'AJSEC_FILE' ) ) {
 	define( 'AJSEC_FILE', __FILE__ );

@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class Notice {
 
-	const URL    = 'https://007aj.com/downloads/007aj-security-scanner-firewall-suite/';
+	const URL    = 'https://007aj.dev/downloads/007aj-security-scanner-firewall-suite/?utm_source=wporg&utm_medium=plugin&utm_campaign=007aj-security-scanner-firewall-suite';
 	const META   = 'ajsec_notice_dismissed';
 	const ACTION = 'ajsec_dismiss_notice';
 

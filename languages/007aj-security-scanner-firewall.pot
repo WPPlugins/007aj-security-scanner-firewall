@@ -25,7 +25,7 @@ msgstr ""
 
 #. Plugin URI of the plugin
 #: 007aj-security-scanner-firewall.php:4
-msgid "https://007aj.com/007aj-security-scanner-firewall"
+msgid "https://007aj.dev/downloads/007aj-security-scanner-firewall-suite/"
 msgstr ""
 
 #. Description of the plugin
@@ -293,14 +293,6 @@ msgstr ""
 
 #: includes/Admin/Notice.php:42
 msgid "Suite"
-msgstr ""
-
-#: includes/Admin/Notice.php:55
-msgid "Looking for more protection options? 007AJ Security Scanner & Firewall Suite is a separate paid plugin from 007AJ. This plugin stays fully usable on its own."
-msgstr ""
-
-#: includes/Admin/Notice.php:56
-msgid "Learn more"
 msgstr ""
 
 #: includes/Admin/Notice.php:57
@@ -740,4 +732,17 @@ msgstr ""
 
 #: includes/Privacy.php:97
 msgid "Username"
+msgstr ""
+
+
+#: includes/Admin/SettingsPage.php
+msgid "Get the free 007AJ Starter Pack"
+msgstr ""
+
+#: includes/Admin/Notice.php
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: includes/Admin/Notice.php
+msgid "Want more protection? Upgrade to Pro: 007AJ Security Scanner & Firewall Suite is a separate paid plugin from 007AJ. This free plugin stays fully usable on its own."
 msgstr ""

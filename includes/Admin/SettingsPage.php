@@ -23,6 +23,11 @@ final class SettingsPage {
 	const SLUG = 'ajsec-settings';
 
 	/**
+	 * Plain link to the free Starter Pack (opens only on click; nothing is requested by the plugin).
+	 */
+	const STARTER_PACK_URL = 'https://007aj.com/starter-pack/?utm_source=wporg&utm_medium=plugin&utm_campaign=007aj-security-scanner-firewall';
+
+	/**
 	 * Checkbox row.
 	 *
 	 * @param array  $s     Settings.
@@ -134,6 +139,7 @@ final class SettingsPage {
 
 				<?php submit_button(); ?>
 			</form>
+			<p class="description ajsec-starter"><a href="<?php echo esc_url( self::STARTER_PACK_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Get the free 007AJ Starter Pack', '007aj-security-scanner-firewall' ); ?></a></p>
 		</div>
 		<?php
 	}
