@@ -1,70 +1,22 @@
-/* 007AJ Security Scanner & Firewall: admin styles. */
-.ajsec-wrap .ajsec-intro {
-	max-width: 60em;
-}
-.ajsec-wrap .ajsec-cards {
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-	gap: 16px;
-	max-width: 1200px;
-	margin: 16px 0 24px;
-}
-.ajsec-wrap .ajsec-card {
-	background: #fff;
-	border: 1px solid #c3c4c7;
-	border-radius: 4px;
-	padding: 4px 16px 8px;
-}
-.ajsec-wrap .ajsec-card h2 {
-	font-size: 14px;
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-}
-.ajsec-wrap .ajsec-big {
-	font-size: 32px;
-	line-height: 1.1;
-	margin: 4px 0;
-	font-weight: 600;
-}
-.ajsec-wrap .ajsec-good {
-	color: #00a32a;
-}
-.ajsec-wrap .ajsec-warn {
-	color: #d63638;
-}
-.ajsec-wrap .ajsec-table {
-	max-width: 1200px;
-	margin-bottom: 16px;
-}
-.ajsec-wrap .ajsec-status {
-	display: inline-block;
-	padding: 2px 8px;
-	border-radius: 3px;
-	font-size: 12px;
-	font-weight: 400;
-	background: #f0f0f1;
-	color: #50575e;
-}
-.ajsec-wrap .ajsec-status-on {
-	background: #edfaef;
-	color: #007017;
-}
-.ajsec-wrap .ajsec-files {
-	max-height: 320px;
-	overflow: auto;
-	background: #fff;
-	border: 1px solid #dcdcde;
-	padding: 8px 12px;
-	max-width: 900px;
-}
-.ajsec-wrap .ajsec-log-filter {
-	margin: 12px 0;
-}
-.ajsec-wrap .ajsec-count {
-	margin-left: 8px;
-	color: #50575e;
-}
-.ajsec-wrap .ajsec-clear-log {
-	margin-top: 16px;
+/* 007AJ Security Scanner & Firewall v1.0.0 Admin Styles */
+.ajsec-wrap { max-width: 1120px; box-sizing: border-box; }
+.ajsec-wrap *, .ajsec-wrap *::before, .ajsec-wrap *::after { box-sizing: border-box; }
+.ajsec-hero { display: flex; justify-content: space-between; align-items: center; gap: 18px; background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%); color: #f8fafc; border-radius: 10px; padding: 20px 24px; margin: 14px 0 18px; }
+.ajsec-hero h1 { color: #fff; margin: 0 0 6px; font-size: 21px; }
+.ajsec-hero p { color: #cbd5e1; margin: 0 0 12px; max-width: 640px; }
+.ajsec-ver { font-size: 12px; background: rgba(56,189,248,.22); color: #7dd3fc; padding: 2px 8px; border-radius: 99px; vertical-align: middle; }
+.ajsec-hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ajsec-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.ajsec-kpi { background: #fff; border: 1px solid #dcdcde; border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; }
+.ajsec-kpi-num { font-size: 26px; font-weight: 700; color: #0f172a; }
+.ajsec-kpi-lbl { font-size: 12px; color: #475569; }
+.ajsec-panel { background: #fff; border: 1px solid #dcdcde; border-radius: 8px; padding: 18px 20px; margin-bottom: 16px; }
+.ajsec-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.ajsec-table { min-width: 560px; }
+.ajsec-badge { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+.ajsec-badge-on { background: #dcfce7; color: #166534; }
+.ajsec-badge-off { background: #fee2e2; color: #991b1b; }
+@media (max-width: 782px) {
+  .ajsec-hero { flex-direction: column; align-items: flex-start; padding: 16px; }
+  .ajsec-panel { padding: 14px; }
 }

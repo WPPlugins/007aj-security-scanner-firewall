@@ -51,6 +51,8 @@ final class Settings {
 			'harden_user_enum'     => 0,
 			'harden_generator'     => 0,
 			'harden_app_passwords' => 0,
+			'harden_headers'       => 0,
+			'login_honeypot'       => 0,
 			// Activity log.
 			'activity_log'         => 0,
 		);

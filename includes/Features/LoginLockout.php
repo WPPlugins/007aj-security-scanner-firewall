@@ -67,6 +67,10 @@ class LoginLockout extends Feature {
 		add_action( 'wp_login_failed', array( $this, 'failed' ), 10, 2 );
 		add_action( 'wp_login', array( $this, 'succeeded' ), 10, 1 );
 		add_filter( 'login_message', array( $this, 'login_message' ) );
+		if ( Settings::get( 'login_honeypot' ) ) {
+			add_action( 'login_form', array( $this, 'render_honeypot' ) );
+			add_filter( 'authenticate', array( $this, 'check_honeypot' ), 5, 3 );
+		}
 	}
 
 	/**
@@ -282,5 +286,29 @@ class LoginLockout extends Feature {
 			__( 'Further lockouts in the next 15 minutes are not emailed. You can review them in the plugin\'s activity log, if it is turned on.', '007aj-security-scanner-firewall' ),
 		);
 		wp_mail( get_option( 'admin_email' ), $subject, implode( "\n", $lines ) );
+	}
+
+	/**
+	 * Render hidden CSS honeypot field on wp-login.php.
+	 */
+	public function render_honeypot() {
+		echo '<p style="position:absolute;left:-9999px;height:0;overflow:hidden;" aria-hidden="true">';
+		echo '<label for="ajsec_hp_url">' . esc_html__( 'Leave this field blank', '007aj-security-scanner-firewall' ) . '</label>';
+		echo '<input type="text" name="ajsec_hp_url" id="ajsec_hp_url" value="" tabindex="-1" autocomplete="off" /></p>';
+	}
+
+	/**
+	 * Block automated bots that fill the hidden honeypot field.
+	 *
+	 * @param \WP_User|\WP_Error|null $user     Auth result.
+	 * @param string                  $username Username.
+	 * @param string                  $password Password.
+	 * @return \WP_User|\WP_Error|null
+	 */
+	public function check_honeypot( $user, $username = '', $password = '' ) {
+		if ( ! empty( $_POST['ajsec_hp_url'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
+			return new \WP_Error( 'ajsec_honeypot', __( 'Verification failed. Please try again.', '007aj-security-scanner-firewall' ) );
+		}
+		return $user;
 	}
 }

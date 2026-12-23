@@ -53,6 +53,9 @@ class WafLite extends Feature {
 	 * @return bool
 	 */
 	public function is_enabled() {
+		if ( defined( 'AJSEC_DISABLE_WAF' ) && AJSEC_DISABLE_WAF ) {
+			return false;
+		}
 		return Settings::get( 'waf_lite' ) || Settings::get( 'waf_xmlrpc_off' ) || Settings::get( 'waf_login_rate' );
 	}
 

@@ -120,7 +120,9 @@ final class SettingsPage {
 					self::checkbox( $s, 'harden_file_edit', __( 'Turn off the file editor', '007aj-security-scanner-firewall' ), defined( 'DISALLOW_FILE_EDIT' ) && ! $s['harden_file_edit'] ? __( 'Already turned off in wp-config.php.', '007aj-security-scanner-firewall' ) : __( 'Removes Appearance > Theme File Editor and Plugins > Plugin File Editor (sets DISALLOW_FILE_EDIT unless wp-config.php already sets it).', '007aj-security-scanner-firewall' ) );
 					self::checkbox( $s, 'harden_user_enum', __( 'Limit username discovery', '007aj-security-scanner-firewall' ), __( 'For visitors who are not logged in: ?author=N requests go to the home page, the REST users endpoint answers 401, and the users sitemap is removed. Author archive pages themselves still work.', '007aj-security-scanner-firewall' ) );
 					self::checkbox( $s, 'harden_generator', __( 'Hide the WordPress version tag', '007aj-security-scanner-firewall' ), __( 'Removes the generator meta tag from pages and feeds. Cosmetic: it does not make an outdated site safe.', '007aj-security-scanner-firewall' ) );
-					self::checkbox( $s, 'harden_app_passwords', __( 'Turn off application passwords', '007aj-security-scanner-firewall' ), __( 'Application passwords let apps log in through the REST interface and XML-RPC. Leave this off if you use apps or services that need them.', '007aj-security-scanner-firewall' ) );
+					self::checkbox( $s, 'harden_app_passwords', __( 'Turn off application passwords', '007aj-security-scanner-firewall' ) );
+					self::checkbox( $s, 'harden_headers', __( 'Send basic HTTP security headers (nosniff, SAMEORIGIN, Referrer-Policy)', '007aj-security-scanner-firewall' ) );
+					self::checkbox( $s, 'login_honeypot', __( 'Enable hidden login honeypot field', '007aj-security-scanner-firewall' ) );
 					?>
 				</table>
 

@@ -1,18 +1,16 @@
 <?php
 /**
- * Admin menu and Dashboard screen.
+ * Admin menu and Dashboard screen for 007AJ Security Scanner & Firewall (Lite v1.0.0).
  *
  * @package AjSec
  */
 
 namespace AjSec\Admin;
 
-use AjSec\Features\Hardening;
-use AjSec\Features\IntegrityScan;
 use AjSec\Features\LoginLockout;
-use AjSec\Log;
+use AjSec\Features\MalwareLite;
+use AjSec\Features\SecurityScoreLite;
 use AjSec\Plugin;
-use AjSec\Settings;
 use AjSec\Stats;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -20,14 +18,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Admin menu.
+ * Lite Admin menu & Dashboard.
  */
 final class Menu {
 
 	const SLUG = 'ajsec-dashboard';
 
 	/**
-	 * Hook suffix of the Dashboard screen.
+	 * Dashboard hook suffix.
 	 *
 	 * @var string
 	 */
@@ -41,7 +39,7 @@ final class Menu {
 	}
 
 	/**
-	 * Register the menu.
+	 * Register menus.
 	 */
 	public static function register() {
 		$cap        = Plugin::capability();
@@ -55,13 +53,15 @@ final class Menu {
 			80
 		);
 		add_submenu_page( self::SLUG, __( 'Dashboard', '007aj-security-scanner-firewall' ), __( 'Dashboard', '007aj-security-scanner-firewall' ), $cap, self::SLUG, array( __CLASS__, 'render' ) );
+		add_submenu_page( self::SLUG, __( 'Malware Scan', '007aj-security-scanner-firewall' ), __( 'Malware Scan', '007aj-security-scanner-firewall' ), $cap, MalwareLitePage::SLUG, array( MalwareLitePage::class, 'render' ) );
+		add_submenu_page( self::SLUG, __( 'Integrity Scan', '007aj-security-scanner-firewall' ), __( 'Integrity Scan', '007aj-security-scanner-firewall' ), $cap, ScanPage::SLUG, array( ScanPage::class, 'render' ) );
+		add_submenu_page( self::SLUG, __( 'Activity Log', '007aj-security-scanner-firewall' ), __( 'Activity Log', '007aj-security-scanner-firewall' ), $cap, LogPage::SLUG, array( LogPage::class, 'render' ) );
 		add_submenu_page( self::SLUG, __( 'Settings', '007aj-security-scanner-firewall' ), __( 'Settings', '007aj-security-scanner-firewall' ), $cap, SettingsPage::SLUG, array( SettingsPage::class, 'render' ) );
-		add_submenu_page( self::SLUG, __( 'Integrity scan', '007aj-security-scanner-firewall' ), __( 'Integrity scan', '007aj-security-scanner-firewall' ), $cap, ScanPage::SLUG, array( ScanPage::class, 'render' ) );
-		add_submenu_page( self::SLUG, __( 'Activity log', '007aj-security-scanner-firewall' ), __( 'Activity log', '007aj-security-scanner-firewall' ), $cap, LogPage::SLUG, array( LogPage::class, 'render' ) );
+		add_submenu_page( self::SLUG, __( 'Full Version', '007aj-security-scanner-firewall' ), __( 'Full Version', '007aj-security-scanner-firewall' ), $cap, UpgradePage::SLUG, array( UpgradePage::class, 'render' ) );
 	}
 
 	/**
-	 * Hook suffix of the Dashboard screen.
+	 * Hook suffix.
 	 *
 	 * @return string
 	 */
@@ -70,10 +70,10 @@ final class Menu {
 	}
 
 	/**
-	 * Admin URL of one of the plugin's screens.
+	 * URL helper.
 	 *
-	 * @param string $slug Page slug.
-	 * @param array  $args Extra query args.
+	 * @param string $slug Slug.
+	 * @param array  $args Query args.
 	 * @return string
 	 */
 	public static function url( $slug = self::SLUG, $args = array() ) {
@@ -81,7 +81,7 @@ final class Menu {
 	}
 
 	/**
-	 * Stop unless the current user may manage the plugin.
+	 * Enforce manage_options.
 	 */
 	public static function guard() {
 		if ( ! current_user_can( Plugin::capability() ) ) {
@@ -90,178 +90,87 @@ final class Menu {
 	}
 
 	/**
-	 * Print the result message of a previous action (fixed messages chosen by key).
-	 */
-	public static function messages() {
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Display only; the key selects a fixed message.
-		$key      = isset( $_GET['ajsec_msg'] ) ? sanitize_key( wp_unslash( $_GET['ajsec_msg'] ) ) : '';
-		$messages = array(
-			'unlocked'    => array( 'success', __( 'Lockout removed.', '007aj-security-scanner-firewall' ) ),
-			'not_locked'  => array( 'warning', __( 'That IP address was not locked out.', '007aj-security-scanner-firewall' ) ),
-			'log_cleared' => array( 'success', __( 'Activity log cleared.', '007aj-security-scanner-firewall' ) ),
-			'scan_done'   => array( 'success', __( 'Integrity scan finished.', '007aj-security-scanner-firewall' ) ),
-			'scan_error'  => array( 'error', __( 'The integrity scan could not run. See the details below.', '007aj-security-scanner-firewall' ) ),
-		);
-		if ( isset( $messages[ $key ] ) ) {
-			printf( '<div class="notice notice-%1$s is-dismissible"><p>%2$s</p></div>', esc_attr( $messages[ $key ][0] ), esc_html( $messages[ $key ][1] ) );
-		}
-	}
-
-	/**
-	 * On/Off badge.
+	 * Badge helper.
 	 *
-	 * @param bool $on State.
-	 * @return string HTML.
+	 * @param bool $on Enabled state.
+	 * @return string
 	 */
 	public static function badge( $on ) {
 		return $on
-			? '<span class="ajsec-status ajsec-status-on">' . esc_html__( 'On', '007aj-security-scanner-firewall' ) . '</span>'
-			: '<span class="ajsec-status ajsec-status-off">' . esc_html__( 'Off', '007aj-security-scanner-firewall' ) . '</span>';
+			? '<span class="ajsec-badge ajsec-badge-on">' . esc_html__( 'On', '007aj-security-scanner-firewall' ) . '</span>'
+			: '<span class="ajsec-badge ajsec-badge-off">' . esc_html__( 'Off', '007aj-security-scanner-firewall' ) . '</span>';
 	}
 
 	/**
-	 * Format a Unix timestamp in the site's time zone.
-	 *
-	 * @param int $timestamp Timestamp.
-	 * @return string
-	 */
-	public static function time( $timestamp ) {
-		return wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), (int) $timestamp );
-	}
-
-	/**
-	 * Render the Dashboard.
+	 * Render Dashboard.
 	 */
 	public static function render() {
 		self::guard();
-		$stats  = Stats::today();
-		$locks  = LoginLockout::locks();
-		$scan   = IntegrityScan::last();
-		$log_on = Log::enabled();
-		$waf_on = (bool) Settings::get( 'waf_lite' );
+		$score   = SecurityScoreLite::calculate();
+		$stats   = Stats::today();
+		$locks   = LoginLockout::locks();
+		$malware = MalwareLite::last();
+		$s_val   = $score['score'];
+		$pct     = null === $s_val ? 0 : max( 0, min( 100, (int) $s_val ) );
+		$color   = null === $s_val ? '#64748b' : ( $pct >= 80 ? '#10b981' : ( $pct >= 60 ? '#f59e0b' : '#ef4444' ) );
+		$circ    = 2 * M_PI * 44;
+		$offset  = $circ * ( 1 - ( $pct / 100 ) );
 		?>
 		<div class="wrap ajsec-wrap">
-			<h1><?php esc_html_e( '007AJ Security Scanner & Firewall', '007aj-security-scanner-firewall' ); ?></h1>
-			<?php self::messages(); ?>
-			<?php do_action( 'ajsec_dashboard_notices' ); ?>
-
-			<div class="ajsec-cards">
-				<div class="ajsec-card">
-					<h2><?php esc_html_e( 'Login lockout', '007aj-security-scanner-firewall' ); ?> <?php echo wp_kses_post( self::badge( (bool) Settings::get( 'login_lockout' ) ) ); ?></h2>
-					<p class="ajsec-big"><?php echo esc_html( number_format_i18n( $stats['lockouts'] ) ); ?></p>
-					<p><?php esc_html_e( 'lockouts today', '007aj-security-scanner-firewall' ); ?></p>
-					<p>
-						<?php
-						/* translators: 1: failed logins today, 2: IP addresses locked right now. */
-						echo esc_html( sprintf( __( '%1$s failed logins today · %2$s locked now', '007aj-security-scanner-firewall' ), number_format_i18n( $stats['failed_logins'] ), number_format_i18n( count( $locks ) ) ) );
-						?>
-					</p>
+			<div class="ajsec-hero">
+				<div>
+					<h1><?php esc_html_e( '007AJ Security Scanner & Firewall', '007aj-security-scanner-firewall' ); ?> <span class="ajsec-ver">v<?php echo esc_html( AJSEC_VERSION ); ?></span></h1>
+					<p><?php esc_html_e( 'Self-hosted login lockout, honeypot, essential firewall, core integrity & basic malware scanning, security headers, and activity log.', '007aj-security-scanner-firewall' ); ?></p>
+					<div class="ajsec-hero-actions">
+						<a class="button button-primary" href="<?php echo esc_url( self::url( MalwareLitePage::SLUG ) ); ?>"><?php esc_html_e( 'Run Basic Malware Scan', '007aj-security-scanner-firewall' ); ?></a>
+						<a class="button" href="<?php echo esc_url( self::url( SettingsPage::SLUG ) ); ?>"><?php esc_html_e( 'Settings', '007aj-security-scanner-firewall' ); ?></a>
+						<a class="button" href="<?php echo esc_url( self::url( UpgradePage::SLUG ) ); ?>"><?php esc_html_e( 'Compare Free vs Full', '007aj-security-scanner-firewall' ); ?></a>
+					</div>
 				</div>
-				<div class="ajsec-card">
-					<h2><?php esc_html_e( 'Firewall', '007aj-security-scanner-firewall' ); ?> <?php echo wp_kses_post( self::badge( $waf_on ) ); ?></h2>
-					<p class="ajsec-big"><?php echo esc_html( number_format_i18n( $stats['waf_blocks'] ) ); ?></p>
-					<p><?php esc_html_e( 'requests blocked today', '007aj-security-scanner-firewall' ); ?></p>
-					<p>
-						<?php
-						/* translators: 1: rate-limited login requests today, 2: XML-RPC requests blocked today. */
-						echo esc_html( sprintf( __( '%1$s rate-limited login requests · %2$s XML-RPC requests blocked', '007aj-security-scanner-firewall' ), number_format_i18n( $stats['rate_limited'] ), number_format_i18n( $stats['xmlrpc_blocked'] ) ) );
-						?>
-					</p>
-				</div>
-				<div class="ajsec-card">
-					<h2><?php esc_html_e( 'Integrity scan', '007aj-security-scanner-firewall' ); ?></h2>
-					<?php if ( ! $scan ) : ?>
-						<p class="ajsec-big">&ndash;</p>
-						<p><?php esc_html_e( 'No scan has been run yet.', '007aj-security-scanner-firewall' ); ?></p>
-					<?php elseif ( ! empty( $scan['error'] ) ) : ?>
-						<p class="ajsec-big ajsec-warn">!</p>
-						<p><?php echo esc_html( $scan['error'] ); ?></p>
-					<?php else : ?>
-						<?php $issues = (int) $scan['counts']['modified'] + (int) $scan['counts']['missing'] + (int) $scan['counts']['unknown']; ?>
-						<p class="ajsec-big <?php echo $issues ? 'ajsec-warn' : 'ajsec-good'; ?>"><?php echo esc_html( number_format_i18n( $issues ) ); ?></p>
-						<p><?php esc_html_e( 'files need review', '007aj-security-scanner-firewall' ); ?></p>
-					<?php endif; ?>
-					<p>
-						<?php
-						if ( $scan ) {
-							/* translators: %s: date and time. */
-							echo esc_html( sprintf( __( 'Last scan: %s', '007aj-security-scanner-firewall' ), self::time( $scan['time'] ) ) ) . ' · ';
-						}
-						?>
-						<a href="<?php echo esc_url( self::url( ScanPage::SLUG ) ); ?>"><?php esc_html_e( 'Open scan', '007aj-security-scanner-firewall' ); ?></a>
-					</p>
-				</div>
-				<div class="ajsec-card">
-					<h2><?php esc_html_e( 'Hardening', '007aj-security-scanner-firewall' ); ?></h2>
-					<p class="ajsec-big"><?php echo esc_html( Hardening::count_on() . ' / ' . count( Hardening::switches() ) ); ?></p>
-					<p><?php esc_html_e( 'switches on', '007aj-security-scanner-firewall' ); ?></p>
-				</div>
-				<div class="ajsec-card">
-					<h2><?php esc_html_e( 'Activity log', '007aj-security-scanner-firewall' ); ?> <?php echo wp_kses_post( self::badge( $log_on ) ); ?></h2>
-					<p class="ajsec-big"><?php echo esc_html( number_format_i18n( Log::count() ) ); ?></p>
-					<p>
-						<?php
-						/* translators: %d: maximum number of entries kept. */
-						echo esc_html( sprintf( __( 'entries (newest %d kept)', '007aj-security-scanner-firewall' ), Log::MAX_ROWS ) );
-						?>
-						· <a href="<?php echo esc_url( self::url( LogPage::SLUG ) ); ?>"><?php esc_html_e( 'View log', '007aj-security-scanner-firewall' ); ?></a>
-					</p>
+				<div>
+					<svg viewBox="0 0 100 100" width="98" height="98" aria-label="<?php esc_attr_e( 'Security Score', '007aj-security-scanner-firewall' ); ?>">
+						<circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="8"></circle>
+						<circle cx="50" cy="50" r="44" fill="none" stroke="<?php echo esc_attr( $color ); ?>" stroke-width="8" stroke-linecap="round" stroke-dasharray="<?php echo esc_attr( number_format( $circ, 2, '.', '' ) ); ?>" stroke-dashoffset="<?php echo esc_attr( number_format( $offset, 2, '.', '' ) ); ?>" transform="rotate(-90 50 50)"></circle>
+						<text x="50" y="48" text-anchor="middle" fill="#fff" font-size="22" font-weight="700"><?php echo esc_html( null === $s_val ? '—' : (string) $s_val ); ?></text>
+						<text x="50" y="65" text-anchor="middle" fill="#cbd5e1" font-size="11"><?php echo esc_html( null === $s_val ? 'N/A' : sprintf( 'GRADE %s', $score['grade'] ) ); ?></text>
+					</svg>
 				</div>
 			</div>
 
-			<h2><?php esc_html_e( 'Locked-out IP addresses', '007aj-security-scanner-firewall' ); ?></h2>
-			<?php if ( ! $locks ) : ?>
-				<p><?php esc_html_e( 'No IP address is locked out right now.', '007aj-security-scanner-firewall' ); ?></p>
-			<?php else : ?>
-				<table class="widefat striped ajsec-table">
-					<thead><tr>
-						<th scope="col"><?php esc_html_e( 'IP address', '007aj-security-scanner-firewall' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'Last username tried', '007aj-security-scanner-firewall' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'Attempts', '007aj-security-scanner-firewall' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'Locked until', '007aj-security-scanner-firewall' ); ?></th>
-						<th scope="col"><span class="screen-reader-text"><?php esc_html_e( 'Actions', '007aj-security-scanner-firewall' ); ?></span></th>
-					</tr></thead>
-					<tbody>
-					<?php foreach ( $locks as $ip => $row ) : ?>
-						<tr>
-							<td><code><?php echo esc_html( $ip ); ?></code></td>
-							<td><?php echo esc_html( $row['username'] ); ?></td>
-							<td><?php echo esc_html( number_format_i18n( (int) $row['attempts'] ) ); ?></td>
-							<td><?php echo esc_html( self::time( $row['until'] ) ); ?></td>
-							<td>
-								<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-									<input type="hidden" name="action" value="<?php echo esc_attr( Actions::UNLOCK ); ?>" />
-									<input type="hidden" name="ip" value="<?php echo esc_attr( $ip ); ?>" />
-									<?php wp_nonce_field( Actions::UNLOCK ); ?>
-									<button type="submit" class="button button-small"><?php esc_html_e( 'Unlock', '007aj-security-scanner-firewall' ); ?></button>
-								</form>
-							</td>
-						</tr>
-					<?php endforeach; ?>
-					</tbody>
-				</table>
+			<?php if ( '' !== $score['reason'] ) : ?>
+				<div class="notice notice-error"><p><?php echo esc_html( $score['reason'] ); ?></p></div>
 			<?php endif; ?>
 
-			<h2><?php esc_html_e( 'Modules', '007aj-security-scanner-firewall' ); ?></h2>
-			<table class="widefat striped ajsec-table ajsec-modules">
-				<thead>
-					<tr>
-						<th scope="col"><?php esc_html_e( 'Module', '007aj-security-scanner-firewall' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'What it does', '007aj-security-scanner-firewall' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'Status', '007aj-security-scanner-firewall' ); ?></th>
-					</tr>
-				</thead>
-				<tbody>
-				<?php foreach ( Plugin::features() as $feature ) : ?>
-					<tr>
-						<td><strong><?php echo esc_html( $feature->label() ); ?></strong></td>
-						<td><?php echo esc_html( $feature->description() ); ?></td>
-						<td><?php echo wp_kses_post( self::badge( $feature->is_enabled() ) ); ?></td>
-					</tr>
-				<?php endforeach; ?>
-				</tbody>
-			</table>
-			<p><a class="button button-primary" href="<?php echo esc_url( self::url( SettingsPage::SLUG ) ); ?>"><?php esc_html_e( 'Change settings', '007aj-security-scanner-firewall' ); ?></a></p>
+			<div class="ajsec-kpi-grid">
+				<div class="ajsec-kpi"><span class="ajsec-kpi-num"><?php echo esc_html( (string) $stats['waf_blocks'] ); ?></span><span class="ajsec-kpi-lbl"><?php esc_html_e( 'Firewall Blocks Today', '007aj-security-scanner-firewall' ); ?></span></div>
+				<div class="ajsec-kpi"><span class="ajsec-kpi-num"><?php echo esc_html( (string) $stats['failed_logins'] ); ?></span><span class="ajsec-kpi-lbl"><?php esc_html_e( 'Failed Logins Today', '007aj-security-scanner-firewall' ); ?></span></div>
+				<div class="ajsec-kpi"><span class="ajsec-kpi-num"><?php echo esc_html( (string) count( $locks ) ); ?></span><span class="ajsec-kpi-lbl"><?php esc_html_e( 'Active Lockouts', '007aj-security-scanner-firewall' ); ?></span></div>
+			</div>
+
+			<div class="ajsec-panel">
+				<h2><?php esc_html_e( 'Modules', '007aj-security-scanner-firewall' ); ?></h2>
+				<div class="ajsec-table-wrap">
+					<table class="widefat striped ajsec-table">
+						<thead><tr><th><?php esc_html_e( 'Module', '007aj-security-scanner-firewall' ); ?></th><th><?php esc_html_e( 'Status', '007aj-security-scanner-firewall' ); ?></th><th><?php esc_html_e( 'Description', '007aj-security-scanner-firewall' ); ?></th></tr></thead>
+						<tbody>
+							<?php foreach ( Plugin::features() as $feature ) : ?>
+								<tr>
+									<td><strong><?php echo esc_html( $feature->label() ); ?></strong></td>
+									<td><?php echo wp_kses_post( self::badge( $feature->is_enabled() ) ); ?></td>
+									<td><?php echo esc_html( $feature->description() ); ?></td>
+								</tr>
+							<?php endforeach; ?>
+						</tbody>
+					</table>
+				</div>
+			</div>
+
+			<?php if ( ! empty( $malware['label'] ) ) : ?>
+				<div class="ajsec-panel">
+					<h2><?php esc_html_e( 'Latest Basic Malware Scan', '007aj-security-scanner-firewall' ); ?></h2>
+					<p><strong><?php echo esc_html( $malware['label'] ); ?></strong> — <?php echo esc_html( sprintf( 'Checked: %d, Failed: %d', (int) $malware['checked'], (int) $malware['failed'] ) ); ?></p>
+				</div>
+			<?php endif; ?>
 		</div>
 		<?php
 	}

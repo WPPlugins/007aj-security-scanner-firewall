@@ -70,6 +70,7 @@ final class Plugin {
 			Features\LoginLockout::class,
 			Features\WafLite::class,
 			Features\IntegrityScan::class,
+			Features\MalwareLite::class,
 			Features\Hardening::class,
 			Features\ActivityLog::class,
 		);

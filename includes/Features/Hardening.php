@@ -46,7 +46,7 @@ class Hardening extends Feature {
 	 * @return string[]
 	 */
 	public static function switches() {
-		return array( 'harden_file_edit', 'harden_user_enum', 'harden_generator', 'harden_app_passwords' );
+		return array( 'harden_file_edit', 'harden_user_enum', 'harden_generator', 'harden_app_passwords', 'harden_headers' );
 	}
 
 	/**
@@ -86,6 +86,9 @@ class Hardening extends Feature {
 		if ( Settings::get( 'harden_generator' ) ) {
 			remove_action( 'wp_head', 'wp_generator' );
 			add_filter( 'the_generator', '__return_empty_string' );
+		}
+		if ( Settings::get( 'harden_headers' ) ) {
+			add_action( 'send_headers', array( __CLASS__, 'send_basic_headers' ) );
 		}
 		if ( Settings::get( 'harden_app_passwords' ) ) {
 			add_filter( 'wp_is_application_passwords_available', '__return_false' );
